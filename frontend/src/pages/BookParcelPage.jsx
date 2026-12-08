@@ -227,46 +227,59 @@ const BookParcelPage = () => {
           </form>
         </div>
 
-        <div className="summary-card">
-          <div style={{ fontSize: '0.76rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em', color: '#67e8f9', marginBottom: '0.75rem' }}>
-            Live Shipment Summary
-          </div>
+        <div style={{ display: 'grid', gap: '1.5rem' }}>
+          <div className="summary-card">
+            <div style={{ fontSize: '0.76rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em', color: '#67e8f9', marginBottom: '0.75rem' }}>
+              Live Shipment Summary
+            </div>
 
-          <div className="route-visualizer">
-            <div>
-              <div style={{ fontSize: '0.7rem', color: '#94a3b8' }}>ORIGIN</div>
-              <div style={{ fontWeight: 700, fontSize: '0.92rem' }}>
-                {selectedHub ? selectedHub.city : 'Select Hub'}
+            <div className="route-visualizer">
+              <div>
+                <div style={{ fontSize: '0.7rem', color: '#94a3b8' }}>ORIGIN</div>
+                <div style={{ fontWeight: 700, fontSize: '0.96rem' }}>
+                  {selectedHub ? selectedHub.city : 'Select Hub'}
+                </div>
+              </div>
+              <div className="route-track">
+                <span className="route-track-fill" />
+                <span className="route-runner" />
+              </div>
+              <div style={{ textAlign: 'right' }}>
+                <div style={{ fontSize: '0.7rem', color: '#94a3b8' }}>DESTINATION</div>
+                <div style={{ fontWeight: 700, fontSize: '0.96rem' }}>
+                  {destinationCity.trim() || '—'}
+                </div>
               </div>
             </div>
-            <div className="route-track">
-              <span className="route-track-fill" />
-              <span className="route-runner" />
+
+            <div className="summary-row">
+              <span>Base booking fee</span>
+              <strong>₹50</strong>
             </div>
-            <div style={{ textAlign: 'right' }}>
-              <div style={{ fontSize: '0.7rem', color: '#94a3b8' }}>DESTINATION</div>
-              <div style={{ fontWeight: 700, fontSize: '0.92rem' }}>
-                {destinationCity.trim() || '—'}
-              </div>
+            <div className="summary-row">
+              <span>Weight charge ({validWeight} kg × ₹20)</span>
+              <strong>₹{weightCost}</strong>
+            </div>
+            <div className="summary-row" style={{ borderBottom: 'none' }}>
+              <span>Service multiplier</span>
+              <strong>{serviceType === 'express' ? '1.5× (Express)' : '1.0× (Standard)'}</strong>
+            </div>
+
+            <div className="estimate-box">
+              <span>Estimated charge:</span>
+              <span>₹{estimatedCharge}</span>
             </div>
           </div>
 
-          <div className="summary-row">
-            <span>Base booking fee</span>
-            <strong>₹50</strong>
-          </div>
-          <div className="summary-row">
-            <span>Weight charge ({validWeight} kg × ₹20)</span>
-            <strong>₹{weightCost}</strong>
-          </div>
-          <div className="summary-row" style={{ borderBottom: 'none' }}>
-            <span>Service multiplier</span>
-            <strong>{serviceType === 'express' ? '1.5× (Express)' : '1.0× (Standard)'}</strong>
-          </div>
-
-          <div className="estimate-box">
-            <span>Estimated charge:</span>
-            <span>₹{estimatedCharge}</span>
+          <div className="card" style={{ padding: '1.5rem' }}>
+            <div style={{ fontSize: '0.8rem', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.06em', color: '#38bdf8', marginBottom: '0.65rem' }}>
+              SwiftParcel Guarantees
+            </div>
+            <div style={{ display: 'grid', gap: '0.6rem', fontSize: '0.9rem', color: '#cbd5e1' }}>
+              <div>✓ Instant unique tracking ID on booking</div>
+              <div>✓ Free cancellation while status is booked</div>
+              <div>✓ Real-time SMS dispatch alert</div>
+            </div>
           </div>
         </div>
       </div>

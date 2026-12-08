@@ -122,14 +122,20 @@ body {
   position: sticky;
   top: 0;
   z-index: 30;
+  background: rgba(7, 11, 20, 0.88);
+  backdrop-filter: blur(16px);
+  color: #ffffff;
+  padding: 0.9rem 2.5rem;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+}
+
+.navbar-inner {
+  max-width: 1480px;
+  margin: 0 auto;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background: rgba(7, 11, 20, 0.85);
-  backdrop-filter: blur(16px);
-  color: #ffffff;
-  padding: 1rem 3rem;
-  border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+  gap: 1rem;
 }
 
 .navbar-brand {
