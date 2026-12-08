@@ -6,6 +6,8 @@ const STATUS_COLORS = {
   cancelled: '#64748b',
 };
 
+const STEPS = ['booked', 'in-transit', 'out-for-delivery', 'delivered'];
+
 const ParcelCard = ({
   trackingId,
   destinationCity,
@@ -16,14 +18,36 @@ const ParcelCard = ({
   onCancel,
 }) => {
   const badgeColor = STATUS_COLORS[status] || '#64748b';
+  const currentStep = STEPS.indexOf(status);
 
   return (
-    <div className="parcel-card">
+    <div className="parcel-card fade-in">
       <div className="parcel-card-header">
         <span className="tracking-id">{trackingId}</span>
         <span className="pill" style={{ backgroundColor: badgeColor }}>
           {status}
         </span>
+      </div>
+
+      {/* Visual shipment progress bar */}
+      <div className="stepper" title={`Status: ${status}`}>
+        {STEPS.map((step, idx) => {
+          const isFilled = status !== 'cancelled' && currentStep >= idx;
+          return (
+            <div
+              key={step}
+              className="step-bar"
+              style={{
+                backgroundColor:
+                  status === 'cancelled'
+                    ? '#e2e8f0'
+                    : isFilled
+                      ? badgeColor
+                      : '#e2e8f0',
+              }}
+            />
+          );
+        })}
       </div>
 
       <div className="parcel-details">
@@ -39,7 +63,10 @@ const ParcelCard = ({
 
         <div className="detail-item">
           <span className="detail-label">Service</span>
-          <span className="detail-value" style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+          <span
+            className="detail-value"
+            style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}
+          >
             <span style={{ textTransform: 'capitalize' }}>{serviceType}</span>
             {serviceType === 'express' && <span className="express-tag">EXPRESS</span>}
           </span>
@@ -47,7 +74,7 @@ const ParcelCard = ({
 
         <div className="detail-item">
           <span className="detail-label">Charge</span>
-          <span className="detail-value" style={{ color: '#1d4ed8' }}>
+          <span className="detail-value" style={{ color: '#4f46e5', fontSize: '1.02rem' }}>
             ₹{charge}
           </span>
         </div>
@@ -55,8 +82,8 @@ const ParcelCard = ({
 
       {status === 'booked' && (
         <div className="parcel-card-footer">
-          <span style={{ fontSize: '0.78rem', color: '#64748b' }}>
-            Ready for pickup
+          <span style={{ fontSize: '0.78rem', color: '#64748b', fontWeight: 600 }}>
+            Awaiting hub dispatch
           </span>
           <button
             type="button"

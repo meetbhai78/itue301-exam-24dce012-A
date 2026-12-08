@@ -50,6 +50,8 @@ const BookParcelPage = () => {
     serviceType === 'express' ? baseCharge * 1.5 : baseCharge
   );
 
+  const selectedHub = hubs.find((h) => h._id === originHubId);
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError('');
@@ -94,12 +96,12 @@ const BookParcelPage = () => {
   };
 
   return (
-    <div className="container">
+    <div className="container fade-in">
       <div className="page-header">
         <div>
           <h1 className="page-title">Book a Parcel</h1>
           <p className="page-subtitle">
-            Schedule a pickup from an operational hub with instant fare calculation
+            Dispatch from any operational hub with real-time fare calculation
           </p>
         </div>
       </div>
@@ -145,42 +147,62 @@ const BookParcelPage = () => {
                 value={destinationCity}
                 onChange={(e) => setDestinationCity(e.target.value)}
                 required
-                placeholder="e.g. Mumbai, Pune, Delhi"
+                placeholder="e.g. Mumbai, Pune, Bengaluru"
               />
             </div>
 
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1rem' }}>
-              <div className="form-group">
-                <label htmlFor="weightKg">Weight (kg) [0.1 - 30]</label>
-                <input
-                  id="weightKg"
-                  type="number"
-                  step="0.1"
-                  min="0.1"
-                  max="30"
-                  value={weightKg}
-                  onChange={(e) => setWeightKg(e.target.value)}
-                  required
-                />
-              </div>
+            <div className="form-group">
+              <label htmlFor="weightKg">Parcel Weight (kg) [0.1 – 30 kg]</label>
+              <input
+                id="weightKg"
+                type="number"
+                step="0.1"
+                min="0.1"
+                max="30"
+                value={weightKg}
+                onChange={(e) => setWeightKg(e.target.value)}
+                required
+              />
+            </div>
 
-              <div className="form-group">
-                <label htmlFor="serviceType">Service Type</label>
-                <select
-                  id="serviceType"
-                  value={serviceType}
-                  onChange={(e) => setServiceType(e.target.value)}
+            <div className="form-group">
+              <label htmlFor="serviceType">Service Speed</label>
+              <div className="service-cards">
+                <button
+                  type="button"
+                  className={`service-option ${serviceType === 'standard' ? 'selected' : ''}`}
+                  onClick={() => setServiceType('standard')}
                 >
-                  <option value="standard">Standard</option>
-                  <option value="express">Express (1.5×)</option>
-                </select>
+                  <div style={{ fontWeight: 800, fontSize: '0.94rem', color: '#0f172a' }}>
+                    Standard
+                  </div>
+                  <div style={{ fontSize: '0.78rem', color: '#64748b', marginTop: '0.15rem' }}>
+                    1.0× base rate · 2–4 days
+                  </div>
+                </button>
+
+                <button
+                  type="button"
+                  className={`service-option ${serviceType === 'express' ? 'selected' : ''}`}
+                  onClick={() => setServiceType('express')}
+                >
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+                    <span style={{ fontWeight: 800, fontSize: '0.94rem', color: '#0f172a' }}>
+                      Express
+                    </span>
+                    <span className="express-tag">1.5×</span>
+                  </div>
+                  <div style={{ fontSize: '0.78rem', color: '#64748b', marginTop: '0.15rem' }}>
+                    Priority air/surface · Next day
+                  </div>
+                </button>
               </div>
             </div>
 
             <button
               type="submit"
               className="btn btn-primary"
-              style={{ width: '100%', marginTop: '0.5rem' }}
+              style={{ width: '100%', marginTop: '0.4rem' }}
               disabled={submitting || loadingHubs}
             >
               {submitting ? 'Booking Parcel...' : 'Confirm & Book Parcel'}
@@ -189,9 +211,25 @@ const BookParcelPage = () => {
         </div>
 
         <div className="summary-card">
-          <h2 style={{ fontSize: '1.1rem', fontWeight: 800, marginBottom: '0.75rem' }}>
-            Fare Breakdown
-          </h2>
+          <div style={{ fontSize: '0.76rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.06em', color: '#67e8f9', marginBottom: '0.75rem' }}>
+            Live Shipment Summary
+          </div>
+
+          <div className="route-visualizer">
+            <div>
+              <div style={{ fontSize: '0.7rem', color: '#94a3b8' }}>ORIGIN</div>
+              <div style={{ fontWeight: 700, fontSize: '0.92rem' }}>
+                {selectedHub ? selectedHub.city : 'Select Hub'}
+              </div>
+            </div>
+            <div style={{ flex: 1, height: '2px', background: 'linear-gradient(90deg, #38bdf8, #818cf8)', margin: '0 0.5rem' }} />
+            <div style={{ textAlign: 'right' }}>
+              <div style={{ fontSize: '0.7rem', color: '#94a3b8' }}>DESTINATION</div>
+              <div style={{ fontWeight: 700, fontSize: '0.92rem' }}>
+                {destinationCity.trim() || '—'}
+              </div>
+            </div>
+          </div>
 
           <div className="summary-row">
             <span>Base booking fee</span>

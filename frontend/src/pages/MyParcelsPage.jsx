@@ -99,18 +99,18 @@ const MyParcelsPage = () => {
   const deliveredCount = parcels.filter((p) => p.status === 'delivered').length;
 
   return (
-    <div className="container">
+    <div className="container fade-in">
       <div className="page-header">
         <div>
           <h1 className="page-title">My Parcels</h1>
           <p className="page-subtitle">
-            Track live shipment statuses or cancel booked parcels
+            Monitor live shipment progress or cancel booked orders
           </p>
         </div>
 
         <div className="filter-bar">
-          <label htmlFor="statusFilter" style={{ fontWeight: 700, fontSize: '0.86rem', color: '#475569' }}>
-            Status:
+          <label htmlFor="statusFilter" style={{ fontWeight: 700, fontSize: '0.84rem', color: '#475569' }}>
+            Filter Status:
           </label>
           <select
             id="statusFilter"
@@ -129,26 +129,57 @@ const MyParcelsPage = () => {
       {!loading && !error && (
         <div className="stats-strip">
           <div className="stat-tile">
-            <div className="stat-label">Total Shipments</div>
-            <div className="stat-value">{parcels.length}</div>
+            <div>
+              <div className="stat-label">Total Shipments</div>
+              <div className="stat-value">{parcels.length}</div>
+            </div>
+            <div className="stat-icon" style={{ background: '#eef2ff', color: '#4f46e5' }}>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
+                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+              </svg>
+            </div>
           </div>
+
           <div className="stat-tile">
-            <div className="stat-label">Active in Network</div>
-            <div className="stat-value" style={{ color: '#2563eb' }}>{activeCount}</div>
+            <div>
+              <div className="stat-label">Active in Transit</div>
+              <div className="stat-value" style={{ color: '#2563eb' }}>{activeCount}</div>
+            </div>
+            <div className="stat-icon" style={{ background: '#eff6ff', color: '#2563eb' }}>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
+                <rect x="1" y="3" width="15" height="13" />
+                <polygon points="16 8 20 8 23 11 23 16 16 16 16 8" />
+                <circle cx="5.5" cy="18.5" r="2.5" />
+                <circle cx="18.5" cy="18.5" r="2.5" />
+              </svg>
+            </div>
           </div>
+
           <div className="stat-tile">
-            <div className="stat-label">Delivered</div>
-            <div className="stat-value" style={{ color: '#16a34a' }}>{deliveredCount}</div>
+            <div>
+              <div className="stat-label">Delivered</div>
+              <div className="stat-value" style={{ color: '#16a34a' }}>{deliveredCount}</div>
+            </div>
+            <div className="stat-icon" style={{ background: '#ecfdf5', color: '#16a34a' }}>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4">
+                <polyline points="20 6 9 17 4 12" />
+              </svg>
+            </div>
           </div>
         </div>
       )}
 
-      {loading && <div className="card">Loading your parcels...</div>}
+      {loading && (
+        <div className="card" style={{ display: 'flex', alignItems: 'center', gap: '0.85rem' }}>
+          <div className="spinner" />
+          <span style={{ fontWeight: 600, color: '#475569' }}>Loading your parcels...</span>
+        </div>
+      )}
 
       {!loading && error && <div className="alert alert-error">{error}</div>}
 
       {!loading && !error && filteredParcels.length === 0 && (
-        <div className="card" style={{ textAlign: 'center', color: '#64748b' }}>
+        <div className="card" style={{ textAlign: 'center', color: '#64748b', padding: '2.5rem' }}>
           No parcels found for the selected filter.
         </div>
       )}
