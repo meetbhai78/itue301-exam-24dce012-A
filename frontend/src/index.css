@@ -1,3 +1,7 @@
+html {
+  font-size: clamp(16px, 1.12vw, 21px);
+}
+
 :root {
   --bg: #070b14;
   --surface: #111827;
@@ -230,9 +234,9 @@ body {
 
 /* Container & Cards */
 .container {
-  max-width: 1320px;
+  max-width: 1480px;
   margin: 2.5rem auto;
-  padding: 0 2rem;
+  padding: 0 2.5rem;
 }
 
 .card {
@@ -268,13 +272,13 @@ body {
 
 /* Auth Split Hero */
 .auth-wrapper {
-  max-width: 1260px;
-  min-height: calc(100vh - 120px);
+  max-width: 1440px;
+  min-height: calc(100vh - 150px);
   margin: 1.5rem auto;
-  padding: 0 2rem;
+  padding: 0 2.5rem;
   display: grid;
-  grid-template-columns: 1.12fr 0.88fr;
-  gap: 2.25rem;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 2.5rem;
   align-items: center;
 }
 
@@ -912,4 +916,75 @@ body {
     flex-wrap: wrap;
     gap: 0.75rem;
   }
+}
+
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-main {
+  flex: 1;
+}
+
+.app-footer {
+  margin-top: 3rem;
+  border-top: 1px solid rgba(148, 163, 184, 0.12);
+  background: rgba(7, 11, 20, 0.7);
+  padding: 1.25rem 2.5rem;
+  color: #64748b;
+  font-size: 0.85rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.password-wrap {
+  position: relative;
+}
+
+.password-toggle {
+  position: absolute;
+  right: 0.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  color: #94a3b8;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.password-toggle:hover {
+  color: #38bdf8;
+}
+
+.search-input {
+  padding: 0.45rem 0.85rem;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  border-radius: 10px;
+  background: #0f172a;
+  color: #ffffff;
+  font-size: 0.88rem;
+  font-family: inherit;
+  min-width: 210px;
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: #6366f1;
+}
+
+.step-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.68rem;
+  color: #64748b;
+  font-weight: 600;
+  margin-top: -0.45rem;
 }

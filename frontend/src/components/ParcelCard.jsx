@@ -49,6 +49,12 @@ const ParcelCard = ({
           );
         })}
       </div>
+      <div className="step-labels">
+        <span>Booked</span>
+        <span>Transit</span>
+        <span>Out</span>
+        <span>Delivered</span>
+      </div>
 
       <div className="parcel-details">
         <div className="detail-item">

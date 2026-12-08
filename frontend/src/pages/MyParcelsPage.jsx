@@ -19,6 +19,7 @@ const MyParcelsPage = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [statusFilter, setStatusFilter] = useState('All');
+  const [searchQuery, setSearchQuery] = useState('');
 
   const { token, logout } = useAuth();
   const navigate = useNavigate();
@@ -88,10 +89,15 @@ const MyParcelsPage = () => {
     }
   };
 
-  const filteredParcels =
-    statusFilter === 'All'
-      ? parcels
-      : parcels.filter((parcel) => parcel.status === statusFilter);
+  const filteredParcels = parcels.filter((parcel) => {
+    const matchesStatus = statusFilter === 'All' || parcel.status === statusFilter;
+    const q = searchQuery.trim().toLowerCase();
+    const matchesSearch =
+      !q ||
+      parcel.trackingId.toLowerCase().includes(q) ||
+      parcel.destinationCity.toLowerCase().includes(q);
+    return matchesStatus && matchesSearch;
+  });
 
   const activeCount = parcels.filter(
     (p) => p.status !== 'delivered' && p.status !== 'cancelled'
@@ -109,6 +115,13 @@ const MyParcelsPage = () => {
         </div>
 
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap' }}>
+          <input
+            type="text"
+            className="search-input"
+            placeholder="Search tracking ID or city..."
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+          />
           <div className="filter-bar">
             <label htmlFor="statusFilter" style={{ fontWeight: 700, fontSize: '0.86rem', color: '#cbd5e1' }}>
               Filter Status:
