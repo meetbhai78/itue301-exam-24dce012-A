@@ -2,7 +2,8 @@
 
 **Course:** ITUE301 – Advanced Web Development Frameworks (Set A)  
 **Student:** `24dce012` | **Batch:** `A`  
-**Repository:** `itue301-exam-24dce012-A`
+**Repository:** `itue301-exam-24dce012-A`  
+**Status:** Verified & Ready for Final Submission (`08/12/2026`)
 
 ---
 
