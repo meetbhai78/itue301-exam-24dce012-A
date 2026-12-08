@@ -74,7 +74,7 @@ const LoginPage = () => {
           </div>
           <h2>
             Deliver Across Cities at{' '}
-            <span style={{ color: '#38bdf8' }}>Lightning Speed.</span>
+            <span className="gradient-text">Lightning Speed.</span>
           </h2>
           <p>
             Book parcels in seconds, calculate transparent fares live, and
@@ -97,7 +97,10 @@ const LoginPage = () => {
             </div>
             <div className="hero-route-line">
               <span>Ahmedabad</span>
-              <span className="hero-route-bar" />
+              <span className="route-track">
+                <span className="route-track-fill" />
+                <span className="route-runner" />
+              </span>
               <span>Mumbai</span>
             </div>
             <div

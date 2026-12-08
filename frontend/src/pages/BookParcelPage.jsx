@@ -239,7 +239,10 @@ const BookParcelPage = () => {
                 {selectedHub ? selectedHub.city : 'Select Hub'}
               </div>
             </div>
-            <div style={{ flex: 1, height: '2px', background: 'linear-gradient(90deg, #38bdf8, #818cf8)', margin: '0 0.5rem' }} />
+            <div className="route-track">
+              <span className="route-track-fill" />
+              <span className="route-runner" />
+            </div>
             <div style={{ textAlign: 'right' }}>
               <div style={{ fontSize: '0.7rem', color: '#94a3b8' }}>DESTINATION</div>
               <div style={{ fontWeight: 700, fontSize: '0.92rem' }}>
