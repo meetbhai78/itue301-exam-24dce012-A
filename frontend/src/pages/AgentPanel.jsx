@@ -14,21 +14,35 @@ const AgentPanel = () => {
 
   return (
     <div className="container">
+      <div className="page-header">
+        <div>
+          <h1 className="page-title">Agent Operations Panel</h1>
+          <p className="page-subtitle">
+            Lazy-loaded workspace for delivery agents
+          </p>
+        </div>
+        <span className="pill" style={{ backgroundColor: '#0ea5e9' }}>
+          Agent Access
+        </span>
+      </div>
+
       <div className="card">
-        <h1 className="page-title" style={{ marginBottom: '0.75rem' }}>
-          Agent Operations Panel
-        </h1>
-        <p style={{ color: '#475569', marginBottom: '1rem' }}>
-          Manage parcel status transitions (booked → in-transit → out-for-delivery → delivered)
+        <h2 style={{ fontSize: '1.15rem', fontWeight: 700, marginBottom: '0.5rem' }}>
+          Parcel Status & Hub Controls
+        </h2>
+        <p style={{ color: '#64748b', marginBottom: '1.25rem', fontSize: '0.94rem' }}>
+          Manage forward-only parcel transitions (booked → in-transit → out-for-delivery → delivered)
           and toggle hub operational status.
         </p>
         <div
           style={{
-            padding: '1rem',
+            padding: '1.5rem',
             background: '#f8fafc',
             border: '1px dashed #cbd5e1',
-            borderRadius: '8px',
+            borderRadius: '12px',
             color: '#64748b',
+            textAlign: 'center',
+            fontWeight: 500,
           }}
         >
           Placeholder: Parcel status update & hub management controls appear here.

@@ -27,23 +27,37 @@ const ParcelCard = ({
       </div>
 
       <div className="parcel-details">
-        <div>
-          <strong>Destination:</strong> {destinationCity}
+        <div className="detail-item">
+          <span className="detail-label">Destination</span>
+          <span className="detail-value">{destinationCity}</span>
         </div>
-        <div>
-          <strong>Weight:</strong> {weightKg} kg
+
+        <div className="detail-item">
+          <span className="detail-label">Weight</span>
+          <span className="detail-value">{weightKg} kg</span>
         </div>
-        <div>
-          <strong>Service:</strong> {serviceType}{' '}
-          {serviceType === 'express' && <span className="express-tag">EXPRESS</span>}
+
+        <div className="detail-item">
+          <span className="detail-label">Service</span>
+          <span className="detail-value" style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+            <span style={{ textTransform: 'capitalize' }}>{serviceType}</span>
+            {serviceType === 'express' && <span className="express-tag">EXPRESS</span>}
+          </span>
         </div>
-        <div>
-          <strong>Charge:</strong> ₹{charge}
+
+        <div className="detail-item">
+          <span className="detail-label">Charge</span>
+          <span className="detail-value" style={{ color: '#1d4ed8' }}>
+            ₹{charge}
+          </span>
         </div>
       </div>
 
       {status === 'booked' && (
-        <div>
+        <div className="parcel-card-footer">
+          <span style={{ fontSize: '0.78rem', color: '#64748b' }}>
+            Ready for pickup
+          </span>
           <button
             type="button"
             className="btn btn-danger btn-sm"

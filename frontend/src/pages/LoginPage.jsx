@@ -17,6 +17,14 @@ const LoginPage = () => {
   const { login } = useAuth();
   const navigate = useNavigate();
 
+  const fillDemo = (demoEmail, demoPassword) => {
+    setIsRegister(false);
+    setEmail(demoEmail);
+    setPassword(demoPassword);
+    setError('');
+    setMessage('');
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError('');
@@ -41,7 +49,7 @@ const LoginPage = () => {
       }
 
       if (isRegister) {
-        setMessage('Registration successful! Please sign in.');
+        setMessage('Account created successfully! Sign in to continue.');
         setIsRegister(false);
         setPassword('');
       } else {
@@ -56,11 +64,58 @@ const LoginPage = () => {
   };
 
   return (
-    <div className="container" style={{ maxWidth: '460px' }}>
+    <div className="auth-wrapper">
+      <div className="auth-hero">
+        <div>
+          <span
+            style={{
+              display: 'inline-block',
+              fontSize: '0.75rem',
+              fontWeight: 700,
+              textTransform: 'uppercase',
+              letterSpacing: '0.08em',
+              color: '#38bdf8',
+              marginBottom: '0.75rem',
+            }}
+          >
+            Regional Express Network
+          </span>
+          <h2>Fast, Reliable Parcel Booking & Live Tracking</h2>
+          <p>
+            Book standard or express shipments across Gujarat hubs, get instant fare
+            estimates, and track every milestone in real time.
+          </p>
+
+          <ul className="feature-list">
+            <li>
+              <span className="feature-dot" />
+              Instant live fare calculation before booking
+            </li>
+            <li>
+              <span className="feature-dot" />
+              Real-time status pills & client-side filtering
+            </li>
+            <li>
+              <span className="feature-dot" />
+              Event-driven SMS notifications & cached hub lookup
+            </li>
+          </ul>
+        </div>
+
+        <div style={{ fontSize: '0.8rem', color: '#94a3b8', marginTop: '2rem' }}>
+          SwiftParcel Logistics Platform · ITUE301
+        </div>
+      </div>
+
       <div className="card">
-        <h1 className="page-title" style={{ marginBottom: '1rem' }}>
-          {isRegister ? 'Create Customer Account' : 'SwiftParcel Login'}
+        <h1 className="page-title" style={{ marginBottom: '0.25rem' }}>
+          {isRegister ? 'Create Account' : 'Welcome Back'}
         </h1>
+        <p className="page-subtitle" style={{ marginBottom: '1.25rem' }}>
+          {isRegister
+            ? 'Register as a SwiftParcel customer'
+            : 'Sign in to book and track your parcels'}
+        </p>
 
         {error && <div className="alert alert-error">{error}</div>}
         {message && <div className="alert alert-success">{message}</div>}
@@ -76,11 +131,11 @@ const LoginPage = () => {
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   required
-                  placeholder="Enter your name"
+                  placeholder="Enter your full name"
                 />
               </div>
               <div className="form-group">
-                <label htmlFor="phone">Phone</label>
+                <label htmlFor="phone">Phone Number</label>
                 <input
                   id="phone"
                   type="text"
@@ -93,14 +148,14 @@ const LoginPage = () => {
           )}
 
           <div className="form-group">
-            <label htmlFor="email">Email</label>
+            <label htmlFor="email">Email Address</label>
             <input
               id="email"
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               required
-              placeholder="you@example.com"
+              placeholder="you@swiftparcel.com"
             />
           </div>
 
@@ -122,11 +177,11 @@ const LoginPage = () => {
             style={{ width: '100%' }}
             disabled={submitting}
           >
-            {submitting ? 'Please wait...' : isRegister ? 'Register' : 'Sign In'}
+            {submitting ? 'Please wait...' : isRegister ? 'Create Account' : 'Sign In'}
           </button>
         </form>
 
-        <div style={{ marginTop: '1rem', textAlign: 'center', fontSize: '0.9rem' }}>
+        <div style={{ marginTop: '1rem', textAlign: 'center', fontSize: '0.88rem', color: '#64748b' }}>
           {isRegister ? 'Already have an account?' : "Don't have an account?"}{' '}
           <button
             type="button"
@@ -139,13 +194,37 @@ const LoginPage = () => {
               background: 'none',
               border: 'none',
               color: '#2563eb',
-              fontWeight: 600,
+              fontWeight: 700,
               cursor: 'pointer',
             }}
           >
             {isRegister ? 'Sign In' : 'Register'}
           </button>
         </div>
+
+        {!isRegister && (
+          <div className="demo-box">
+            <div className="demo-box-title">Quick Demo Fill</div>
+            <div className="demo-buttons">
+              <button
+                type="button"
+                className="btn btn-outline btn-sm"
+                style={{ flex: 1 }}
+                onClick={() => fillDemo('customer@swiftparcel.com', 'Customer@123')}
+              >
+                Customer Demo
+              </button>
+              <button
+                type="button"
+                className="btn btn-outline btn-sm"
+                style={{ flex: 1 }}
+                onClick={() => fillDemo('agent@swiftparcel.com', 'Agent@123')}
+              >
+                Agent Demo
+              </button>
+            </div>
+          </div>
+        )}
       </div>
     </div>
   );

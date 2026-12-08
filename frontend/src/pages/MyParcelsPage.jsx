@@ -93,14 +93,24 @@ const MyParcelsPage = () => {
       ? parcels
       : parcels.filter((parcel) => parcel.status === statusFilter);
 
+  const activeCount = parcels.filter(
+    (p) => p.status !== 'delivered' && p.status !== 'cancelled'
+  ).length;
+  const deliveredCount = parcels.filter((p) => p.status === 'delivered').length;
+
   return (
     <div className="container">
       <div className="page-header">
-        <h1 className="page-title">My Parcels</h1>
+        <div>
+          <h1 className="page-title">My Parcels</h1>
+          <p className="page-subtitle">
+            Track live shipment statuses or cancel booked parcels
+          </p>
+        </div>
 
         <div className="filter-bar">
-          <label htmlFor="statusFilter" style={{ fontWeight: 600, fontSize: '0.9rem' }}>
-            Filter by status:
+          <label htmlFor="statusFilter" style={{ fontWeight: 700, fontSize: '0.86rem', color: '#475569' }}>
+            Status:
           </label>
           <select
             id="statusFilter"
@@ -116,12 +126,31 @@ const MyParcelsPage = () => {
         </div>
       </div>
 
+      {!loading && !error && (
+        <div className="stats-strip">
+          <div className="stat-tile">
+            <div className="stat-label">Total Shipments</div>
+            <div className="stat-value">{parcels.length}</div>
+          </div>
+          <div className="stat-tile">
+            <div className="stat-label">Active in Network</div>
+            <div className="stat-value" style={{ color: '#2563eb' }}>{activeCount}</div>
+          </div>
+          <div className="stat-tile">
+            <div className="stat-label">Delivered</div>
+            <div className="stat-value" style={{ color: '#16a34a' }}>{deliveredCount}</div>
+          </div>
+        </div>
+      )}
+
       {loading && <div className="card">Loading your parcels...</div>}
 
       {!loading && error && <div className="alert alert-error">{error}</div>}
 
       {!loading && !error && filteredParcels.length === 0 && (
-        <div className="card">No parcels found for the selected filter.</div>
+        <div className="card" style={{ textAlign: 'center', color: '#64748b' }}>
+          No parcels found for the selected filter.
+        </div>
       )}
 
       {!loading && !error && filteredParcels.length > 0 && (
