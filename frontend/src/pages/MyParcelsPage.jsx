@@ -110,7 +110,7 @@ const MyParcelsPage = () => {
 
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap' }}>
           <div className="filter-bar">
-            <label htmlFor="statusFilter" style={{ fontWeight: 700, fontSize: '0.84rem', color: '#475569' }}>
+            <label htmlFor="statusFilter" style={{ fontWeight: 700, fontSize: '0.86rem', color: '#cbd5e1' }}>
               Filter Status:
             </label>
             <select

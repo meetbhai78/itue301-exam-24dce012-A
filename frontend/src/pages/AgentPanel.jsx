@@ -61,11 +61,11 @@ const AgentPanel = () => {
         </p>
         <div
           style={{
-            padding: '1.5rem',
-            background: '#f8fafc',
-            border: '1.5px dashed #c7d2fe',
-            borderRadius: '12px',
-            color: '#475569',
+            padding: '2rem',
+            background: 'rgba(15, 23, 42, 0.7)',
+            border: '1.5px dashed rgba(99, 102, 241, 0.45)',
+            borderRadius: '14px',
+            color: '#cbd5e1',
             textAlign: 'center',
             fontWeight: 600,
           }}
@@ -86,10 +86,10 @@ const AgentPanel = () => {
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'space-between',
-                padding: '0.85rem 1rem',
+                padding: '0.95rem 1.15rem',
                 borderRadius: '12px',
-                border: '1px solid #e2e8f0',
-                background: '#f8fafc',
+                border: '1px solid rgba(148, 163, 184, 0.16)',
+                background: 'rgba(15, 23, 42, 0.75)',
               }}
             >
               <div>

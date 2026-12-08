@@ -190,10 +190,10 @@ const BookParcelPage = () => {
                   className={`service-option ${serviceType === 'standard' ? 'selected' : ''}`}
                   onClick={() => setServiceType('standard')}
                 >
-                  <div style={{ fontWeight: 800, fontSize: '0.94rem', color: '#0f172a' }}>
+                  <div style={{ fontWeight: 800, fontSize: '1rem', color: '#ffffff' }}>
                     Standard
                   </div>
-                  <div style={{ fontSize: '0.78rem', color: '#64748b', marginTop: '0.15rem' }}>
+                  <div style={{ fontSize: '0.82rem', color: '#94a3b8', marginTop: '0.2rem' }}>
                     1.0× base rate · 2–4 days
                   </div>
                 </button>
@@ -204,12 +204,12 @@ const BookParcelPage = () => {
                   onClick={() => setServiceType('express')}
                 >
                   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                    <span style={{ fontWeight: 800, fontSize: '0.94rem', color: '#0f172a' }}>
+                    <span style={{ fontWeight: 800, fontSize: '1rem', color: '#ffffff' }}>
                       Express
                     </span>
                     <span className="express-tag">1.5×</span>
                   </div>
-                  <div style={{ fontSize: '0.78rem', color: '#64748b', marginTop: '0.15rem' }}>
+                  <div style={{ fontSize: '0.82rem', color: '#94a3b8', marginTop: '0.2rem' }}>
                     Priority air/surface · Next day
                   </div>
                 </button>

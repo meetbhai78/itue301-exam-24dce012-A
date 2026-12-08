@@ -74,7 +74,7 @@ const ParcelCard = ({
 
         <div className="detail-item">
           <span className="detail-label">Charge</span>
-          <span className="detail-value" style={{ color: '#4f46e5', fontSize: '1.02rem' }}>
+          <span className="detail-value" style={{ color: '#38bdf8', fontSize: '1.08rem' }}>
             ₹{charge}
           </span>
         </div>
