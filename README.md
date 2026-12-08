@@ -9,7 +9,7 @@
 ## Project Structure
 
 - `/backend` — Express.js REST API, Mongoose models, JWT auth, middleware pipeline, `node-cache`, and `EventEmitter` async notifications
-- `/frontend` — React (Vite) SPA with React Router, `AuthContext`, lazy-loaded `AgentPanel`, and Tailwind/CSS styling
+- `/frontend` — React (Vite) SPA with React Router, `AuthContext`, `ParcelCard`, and lazy-loaded `AgentPanel`
 
 ---
 
@@ -17,7 +17,7 @@
 
 1. Start MongoDB locally on port `27017` (or use a MongoDB Atlas connection string).
 2. Copy `backend/.env.example` to `backend/.env` and set `MONGO_URI`, `JWT_SECRET`, and `PORT`.
-3. Seed initial hubs (including one non-operational hub):
+3. Seed initial hubs (4 hubs, including 1 with `isOperational: false`) and demo accounts:
    ```bash
    cd backend
    npm run seed
@@ -31,7 +31,7 @@
 cd backend
 npm install
 cp .env.example .env   # Configure MONGO_URI, JWT_SECRET, PORT
-npm start              # or: node server.js
+npm start              # Runs: node server.js
 ```
 
 ---
@@ -49,30 +49,37 @@ npm run dev
 
 ## Task 2: Lazy Loading Bundle-Size Measurement
 
+Measured using `npm run build` (`vite build`) before and after converting `AgentPanel` to `React.lazy + Suspense`:
+
 | Build Variant | Main JS Bundle Size | Separate `AgentPanel` Chunk |
 |---|---|---|
-| Before `React.lazy` | _Pending measurement_ | No |
-| After `React.lazy` | _Pending measurement_ | _Pending measurement_ |
+| Before `React.lazy` | `174.75 kB` (`56.65 kB` gzip) | None |
+| After `React.lazy` | `175.31 kB` (`56.97 kB` gzip) | `AgentPanel-jp29rwRl.js` — `0.78 kB` (`0.49 kB` gzip) |
 
 ---
 
 ## Task 3: Richardson Maturity Model Level
 
-_To be completed after API implementation._
+This API reaches **Level 2** of the Richardson Maturity Model.  
+It models domain entities as plural noun resource URIs (`/api/v1/hubs`, `/api/v1/parcels`) and uses appropriate HTTP verbs (`GET`, `POST`, `PATCH`) together with standard HTTP status codes (`200`, `201`, `400`, `401`, `403`, `404`, `409`, `500`), without implementing HATEOAS hypermedia controls (Level 3).
 
 ---
 
 ## Task 5: Cache Response-Time Measurement (`GET /api/v1/hubs`)
 
+Measured from the Express `requestLogger` middleware across 3 cache misses and 3 cache hits (invalidated via `PATCH /api/v1/hubs/:id` between misses):
+
 | Request # | `X-Cache: MISS` (ms) | `X-Cache: HIT` (ms) |
 |---|---|---|
-| 1 | _Pending_ | _Pending_ |
-| 2 | _Pending_ | _Pending_ |
-| 3 | _Pending_ | _Pending_ |
-| **Average** | _Pending_ | _Pending_ |
+| 1 | `5.22` | `0.68` |
+| 2 | `2.82` | `0.83` |
+| 3 | `2.89` | `0.45` |
+| **Average** | **`3.64 ms`** | **`0.65 ms`** |
+
+**Interpretation:** Serving hubs from `node-cache` in memory avoids MongoDB query and network round-trip overhead, reducing response time by ~5.6× on average (`0.65 ms` vs `3.64 ms`).
 
 ---
 
 ## Task 5: Scaling Analysis (3 Backend Instances Behind Load Balancer)
 
-_To be completed._
+Running 3 Express instances behind a load balancer breaks both `node-cache` and the in-process `EventEmitter` because each instance has isolated process memory. Invalidating `node-cache` on one instance leaves the other two serving stale hub data, so it should be replaced with a shared external cache such as **Redis** to keep instances stateless. Likewise, an in-process `EventEmitter` only executes listeners inside the originating process and loses pending notifications on restart, so it should be replaced with a distributed message broker/queue such as **BullMQ (Redis)** or **RabbitMQ** so any worker can process events reliably.
