@@ -54,7 +54,7 @@ Measured using `npm run build` (`vite build`) before and after converting `Agent
 | Build Variant | Main JS Bundle Size | Separate `AgentPanel` Chunk |
 |---|---|---|
 | Before `React.lazy` | `174.75 kB` (`56.65 kB` gzip) | None |
-| After `React.lazy` | `183.65 kB` (`59.13 kB` gzip) | `AgentPanel-Dw07DV3G.js` — `1.17 kB` (`0.65 kB` gzip) |
+| After `React.lazy` | `185.40 kB` (`59.42 kB` gzip) | `AgentPanel-BLxNqcp3.js` — `2.47 kB` (`1.13 kB` gzip) |
 
 ---
 

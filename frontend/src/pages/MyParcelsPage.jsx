@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import ParcelCard from '../components/ParcelCard';
 import { useAuth } from '../context/AuthContext';
 
@@ -108,21 +108,27 @@ const MyParcelsPage = () => {
           </p>
         </div>
 
-        <div className="filter-bar">
-          <label htmlFor="statusFilter" style={{ fontWeight: 700, fontSize: '0.84rem', color: '#475569' }}>
-            Filter Status:
-          </label>
-          <select
-            id="statusFilter"
-            value={statusFilter}
-            onChange={(e) => setStatusFilter(e.target.value)}
-          >
-            {STATUS_OPTIONS.map((status) => (
-              <option key={status} value={status}>
-                {status}
-              </option>
-            ))}
-          </select>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap' }}>
+          <div className="filter-bar">
+            <label htmlFor="statusFilter" style={{ fontWeight: 700, fontSize: '0.84rem', color: '#475569' }}>
+              Filter Status:
+            </label>
+            <select
+              id="statusFilter"
+              value={statusFilter}
+              onChange={(e) => setStatusFilter(e.target.value)}
+            >
+              {STATUS_OPTIONS.map((status) => (
+                <option key={status} value={status}>
+                  {status}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <Link to="/book" className="btn btn-primary btn-sm" style={{ textDecoration: 'none' }}>
+            + Book Parcel
+          </Link>
         </div>
       </div>
 
@@ -179,8 +185,16 @@ const MyParcelsPage = () => {
       {!loading && error && <div className="alert alert-error">{error}</div>}
 
       {!loading && !error && filteredParcels.length === 0 && (
-        <div className="card" style={{ textAlign: 'center', color: '#64748b', padding: '2.5rem' }}>
-          No parcels found for the selected filter.
+        <div className="card" style={{ textAlign: 'center', color: '#64748b', padding: '2.75rem' }}>
+          <div style={{ fontWeight: 700, fontSize: '1.05rem', color: '#0f172a', marginBottom: '0.4rem' }}>
+            No parcels found
+          </div>
+          <p style={{ fontSize: '0.9rem', marginBottom: '1.1rem' }}>
+            No shipments match the selected filter.
+          </p>
+          <Link to="/book" className="btn btn-primary btn-sm" style={{ textDecoration: 'none' }}>
+            Book a New Parcel
+          </Link>
         </div>
       )}
 

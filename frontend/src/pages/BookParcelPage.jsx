@@ -8,7 +8,7 @@ const BookParcelPage = () => {
   const [hubs, setHubs] = useState([]);
   const [originHubId, setOriginHubId] = useState('');
   const [destinationCity, setDestinationCity] = useState('');
-  const [weightKg, setWeightKg] = useState('1');
+  const [weightKg, setWeightKg] = useState('2');
   const [serviceType, setServiceType] = useState('standard');
 
   const [loadingHubs, setLoadingHubs] = useState(true);
@@ -86,7 +86,7 @@ const BookParcelPage = () => {
 
       setBookedTrackingId(data.parcel.trackingId);
       setDestinationCity('');
-      setWeightKg('1');
+      setWeightKg('2');
       setServiceType('standard');
     } catch (err) {
       setError(err.message);
@@ -152,7 +152,23 @@ const BookParcelPage = () => {
             </div>
 
             <div className="form-group">
-              <label htmlFor="weightKg">Parcel Weight (kg) [0.1 – 30 kg]</label>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.4rem' }}>
+                <label htmlFor="weightKg" style={{ marginBottom: 0 }}>
+                  Parcel Weight (kg)
+                </label>
+                <span style={{ fontSize: '0.82rem', fontWeight: 800, color: '#4f46e5' }}>
+                  {validWeight.toFixed(1)} kg
+                </span>
+              </div>
+              <input
+                type="range"
+                min="0.1"
+                max="30"
+                step="0.1"
+                value={validWeight || 0.1}
+                onChange={(e) => setWeightKg(e.target.value)}
+                className="weight-slider"
+              />
               <input
                 id="weightKg"
                 type="number"
@@ -162,11 +178,12 @@ const BookParcelPage = () => {
                 value={weightKg}
                 onChange={(e) => setWeightKg(e.target.value)}
                 required
+                style={{ marginTop: '0.5rem' }}
               />
             </div>
 
             <div className="form-group">
-              <label htmlFor="serviceType">Service Speed</label>
+              <label>Service Speed</label>
               <div className="service-cards">
                 <button
                   type="button"

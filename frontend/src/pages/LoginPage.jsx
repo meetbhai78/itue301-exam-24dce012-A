@@ -66,57 +66,128 @@ const LoginPage = () => {
   return (
     <div className="auth-wrapper fade-in">
       <div className="auth-hero">
-        <div>
+        <div className="hero-glow" />
+        <div style={{ position: 'relative', zIndex: 2 }}>
           <div className="hero-badge">
             <span className="hero-dot" />
-            Next-Gen Courier Platform
+            SwiftParcel Network · Live
           </div>
-          <h2>Ship Smarter. Track Every Mile in Real Time.</h2>
+          <h2>
+            Deliver Across Cities at{' '}
+            <span style={{ color: '#38bdf8' }}>Lightning Speed.</span>
+          </h2>
           <p>
-            SwiftParcel connects regional hubs with instant fare estimation,
-            role-based operations, and sub-millisecond cached hub discovery.
+            Book parcels in seconds, calculate transparent fares live, and
+            track every hub handoff from dispatch to doorstep.
           </p>
 
+          {/* Animated Route Card */}
           <div className="hero-preview-card">
             <div className="hero-preview-top">
-              <span style={{ fontFamily: 'JetBrains Mono, monospace', color: '#67e8f9', fontWeight: 700 }}>
-                SP1796717767235
-              </span>
               <span
                 style={{
-                  background: '#22c55e',
-                  color: '#052e16',
-                  fontSize: '0.68rem',
-                  fontWeight: 800,
-                  padding: '0.15rem 0.55rem',
-                  borderRadius: '9999px',
+                  fontFamily: 'JetBrains Mono, monospace',
+                  color: '#67e8f9',
+                  fontWeight: 700,
                 }}
               >
-                EXPRESS · ₹135
+                SP1796717767235
               </span>
+              <span className="express-tag">EXPRESS · ₹135</span>
             </div>
             <div className="hero-route-line">
-              <span>Ahmedabad Hub</span>
+              <span>Ahmedabad</span>
               <span className="hero-route-bar" />
               <span>Mumbai</span>
+            </div>
+            <div
+              style={{
+                display: 'flex',
+                justifyContent: 'space-between',
+                marginTop: '0.65rem',
+                fontSize: '0.75rem',
+                color: '#94a3b8',
+              }}
+            >
+              <span>Status: Out for Delivery</span>
+              <span>2.0 kg · Insured</span>
+            </div>
+          </div>
+
+          {/* Metrics Row */}
+          <div
+            style={{
+              display: 'grid',
+              gridTemplateColumns: 'repeat(3, 1fr)',
+              gap: '0.75rem',
+              marginTop: '1.25rem',
+            }}
+          >
+            <div className="hero-stat">
+              <div className="hero-stat-val">99.8%</div>
+              <div className="hero-stat-lbl">On-Time</div>
+            </div>
+            <div className="hero-stat">
+              <div className="hero-stat-val">&lt;1 ms</div>
+              <div className="hero-stat-lbl">Cached Hubs</div>
+            </div>
+            <div className="hero-stat">
+              <div className="hero-stat-val">24/7</div>
+              <div className="hero-stat-lbl">SMS Alerts</div>
             </div>
           </div>
         </div>
 
-        <div style={{ fontSize: '0.8rem', color: '#94a3b8', marginTop: '2rem', display: 'flex', justifyContent: 'space-between' }}>
+        <div
+          style={{
+            position: 'relative',
+            zIndex: 2,
+            fontSize: '0.8rem',
+            color: '#94a3b8',
+            marginTop: '1.75rem',
+            display: 'flex',
+            justifyContent: 'space-between',
+          }}
+        >
           <span>SwiftParcel Logistics</span>
-          <span>4 Active Gujarat Hubs</span>
+          <span>ITUE301 · Set A</span>
         </div>
       </div>
 
       <div className="card">
-        <h1 className="page-title" style={{ marginBottom: '0.25rem' }}>
-          {isRegister ? 'Create Account' : 'Welcome Back'}
+        {/* Segmented Tab Switcher */}
+        <div className="segmented-tabs">
+          <button
+            type="button"
+            className={`seg-tab ${!isRegister ? 'active' : ''}`}
+            onClick={() => {
+              setIsRegister(false);
+              setError('');
+              setMessage('');
+            }}
+          >
+            Sign In
+          </button>
+          <button
+            type="button"
+            className={`seg-tab ${isRegister ? 'active' : ''}`}
+            onClick={() => {
+              setIsRegister(true);
+              setError('');
+              setMessage('');
+            }}
+          >
+            Create Account
+          </button>
+        </div>
+
+        <h1 className="page-title" style={{ fontSize: '1.55rem', marginBottom: '0.2rem' }}>
+          {isRegister ? 'Join SwiftParcel' : 'Welcome Back'}
         </h1>
-        <p className="page-subtitle" style={{ marginBottom: '1.35rem' }}>
+        <p className="page-subtitle" style={{ marginBottom: '1.25rem' }}>
           {isRegister
-            ? 'Register as a SwiftParcel customer'
-            : 'Sign in to book and track your shipments'}
+            ? 'Create your customer account to start shipping'
+            : 'Sign in to manage bookings and live tracking'}
         </p>
 
         {error && <div className="alert alert-error">{error}</div>}
@@ -133,7 +204,7 @@ const LoginPage = () => {
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   required
-                  placeholder="Enter your full name"
+                  placeholder="Meet Patel"
                 />
               </div>
               <div className="form-group">
@@ -143,7 +214,7 @@ const LoginPage = () => {
                   type="text"
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
-                  placeholder="10-digit mobile number"
+                  placeholder="9876543210"
                 />
               </div>
             </>
@@ -169,7 +240,7 @@ const LoginPage = () => {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               required
-              placeholder="Enter password"
+              placeholder="••••••••"
             />
           </div>
 
@@ -179,48 +250,31 @@ const LoginPage = () => {
             style={{ width: '100%' }}
             disabled={submitting}
           >
-            {submitting ? 'Signing in...' : isRegister ? 'Create Account' : 'Sign In to Dashboard'}
+            {submitting
+              ? 'Please wait...'
+              : isRegister
+                ? 'Create Customer Account'
+                : 'Sign In to Dashboard'}
           </button>
         </form>
 
-        <div style={{ marginTop: '1rem', textAlign: 'center', fontSize: '0.88rem', color: '#64748b' }}>
-          {isRegister ? 'Already have an account?' : "Don't have an account?"}{' '}
-          <button
-            type="button"
-            onClick={() => {
-              setIsRegister(!isRegister);
-              setError('');
-              setMessage('');
-            }}
-            style={{
-              background: 'none',
-              border: 'none',
-              color: '#4f46e5',
-              fontWeight: 700,
-              cursor: 'pointer',
-            }}
-          >
-            {isRegister ? 'Sign In' : 'Register'}
-          </button>
-        </div>
-
         {!isRegister && (
           <div className="demo-box">
-            <div className="demo-box-title">One-Click Demo Credentials</div>
+            <div className="demo-box-title">Quick Demo Login Fill</div>
             <div className="demo-buttons">
               <button
                 type="button"
                 className="btn btn-outline btn-sm"
                 onClick={() => fillDemo('customer@swiftparcel.com', 'Customer@123')}
               >
-                Customer Account
+                Customer Demo
               </button>
               <button
                 type="button"
                 className="btn btn-outline btn-sm"
                 onClick={() => fillDemo('agent@swiftparcel.com', 'Agent@123')}
               >
-                Agent Account
+                Agent Demo
               </button>
             </div>
           </div>
